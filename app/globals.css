@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@import "@fontsource/cairo/400.css";
+@import "@fontsource/cairo/600.css";
+@import "@fontsource/cairo/800.css";
+
+@theme {
+  --color-teal: #12475a;
+  --color-teal-dark: #0f2a3d;
+  --color-orange: #f28c28;
+  --font-sans: "Cairo", system-ui, sans-serif;
+}
