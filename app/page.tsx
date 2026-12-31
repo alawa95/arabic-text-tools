@@ -8,9 +8,9 @@ import { fixReversed } from "../lib/reverse";
 import { removeTashkeel } from "../lib/tashkeel";
 
 const TARGETS: { id: DigitSet; label: string; name: string }[] = [
-  { id: "western", label: "← 123", name: "أرقام غربية" },
-  { id: "arabic", label: "← ١٢٣", name: "أرقام عربية" },
-  { id: "persian", label: "← ۱۲۳", name: "أرقام فارسية" },
+  { id: "western", label: "← 456", name: "أرقام غربية" },
+  { id: "arabic", label: "← ٤٥٦", name: "أرقام عربية" },
+  { id: "persian", label: "← ۴۵۶", name: "أرقام فارسية" },
 ];
 
 export default function Home() {
