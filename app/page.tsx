@@ -7,10 +7,10 @@ import { convertDigits, type DigitSet } from "../lib/digits";
 import { fixReversed } from "../lib/reverse";
 import { removeTashkeel } from "../lib/tashkeel";
 
-const TARGETS: { id: DigitSet; label: string }[] = [
-  { id: "western", label: "إلى غربية 456" },
-  { id: "arabic", label: "إلى عربية ٤٥٦" },
-  { id: "persian", label: "إلى فارسية ۴۵۶" },
+const TARGETS: { id: DigitSet; label: string; name: string }[] = [
+  { id: "western", label: "← 123", name: "أرقام غربية" },
+  { id: "arabic", label: "← ١٢٣", name: "أرقام عربية" },
+  { id: "persian", label: "← ۱۲۳", name: "أرقام فارسية" },
 ];
 
 export default function Home() {
@@ -45,7 +45,7 @@ export default function Home() {
         <ToolCard title="تحويل الأرقام" french="Convertit les chiffres arabes, persans et occidentaux." input={digits} onInput={setDigits} result={convertDigits(digits, target)}>
           <div className="mt-3 flex flex-wrap gap-2">
             {TARGETS.map((t) => (
-              <button key={t.id} type="button" aria-pressed={target === t.id} onClick={() => setTarget(t.id)} className={`${button} ${target === t.id ? "bg-teal text-white" : "bg-slate-200"}`}>
+              <button key={t.id} type="button" title={t.name} aria-label={t.name} aria-pressed={target === t.id} onClick={() => setTarget(t.id)} className={`${button} ${target === t.id ? "bg-teal text-white" : "bg-slate-200"}`}>
                 {t.label}
               </button>
             ))}
@@ -62,7 +62,7 @@ export default function Home() {
       </main>
 
       <footer className="border-t border-slate-200 bg-white px-4 py-6 text-center">
-        تطبيق مجاني من Alawasoft ·{" "}
+        <p>تطبيق مجاني من Alawasoft</p>
         <a href="https://www.youtube.com/@alawasoft" target="_blank" rel="noopener noreferrer" className="font-semibold text-teal underline decoration-orange decoration-2 underline-offset-4">
           قناة Alawasoft على يوتيوب
         </a>
